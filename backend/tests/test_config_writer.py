@@ -29,7 +29,7 @@ class TestConfigWriter:
         # Arrange
         config_file = tmp_path / "config.yaml"
         
-        from backend.config_writer import ConfigWriter
+        from config_writer import ConfigWriter
         
         writer = ConfigWriter(str(config_file))
         
@@ -51,7 +51,7 @@ class TestConfigWriter:
         
         new_config = {"model": {"provider": "new_provider"}}
         
-        from backend.config_writer import ConfigWriter
+        from config_writer import ConfigWriter
         
         writer = ConfigWriter(str(config_file))
         
@@ -72,7 +72,7 @@ class TestConfigWriter:
         with open(config_file, 'w') as f:
             yaml.dump(SAMPLE_CONFIG, f)
         
-        from backend.config_writer import ConfigWriter
+        from config_writer import ConfigWriter
         
         writer = ConfigWriter(str(config_file))
         
@@ -94,7 +94,7 @@ class TestConfigWriter:
         with open(config_file, 'w') as f:
             yaml.dump(old_config, f)
         
-        from backend.config_writer import ConfigWriter
+        from config_writer import ConfigWriter
         
         writer = ConfigWriter(str(config_file))
         
@@ -115,7 +115,7 @@ class TestConfigWriter:
         # Arrange
         config_file = tmp_path / "config.yaml"
         
-        from backend.config_writer import ConfigWriter
+        from config_writer import ConfigWriter
         
         writer = ConfigWriter(str(config_file))
         
@@ -123,11 +123,11 @@ class TestConfigWriter:
         assert writer.write(SAMPLE_CONFIG) is True
 
     def test_write_config_handles_invalid_yaml(self, tmp_path):
-        """Test that write_config raises error for invalid YAML."""
+        """Test that write_config raises error for invalid data."""
         # Arrange
         config_file = tmp_path / "config.yaml"
         
-        from backend.config_writer import ConfigWriter
+        from config_writer import ConfigWriter
         
         writer = ConfigWriter(str(config_file))
         

@@ -128,11 +128,26 @@ curl -X PUT http://localhost:5000/api/gateway \
 
 ## 🧪 Testing
 
-Run the test suite:
+## 🚀 How to Run
+
+### Quick Start
 
 ```bash
-cd backend
-python -m pytest tests/ -v
+cd /root/hermes-config-dashboard/backend
+python app.py
+```
+
+Then open your browser to:
+- http://localhost:5000/dashboard/ (Home)
+- http://localhost:5000/dashboard/model (Model Settings)  
+- http://localhost:5000/dashboard/gateway (Gateway Settings)
+
+### Docker Deployment
+
+```bash
+cd /root/hermes-config-dashboard/docker
+docker build -t hermes-config-dashboard .
+docker run -p 5000:5000 hermes-config-dashboard
 ```
 
 All tests should pass (currently 13 tests covering all functionality).

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">🔧 Hermes Configuration Dashboard</h1>
+    <p class="text-xl text-gray-600 mb-8">Manage your AI model and gateway settings with ease</p>
+    
+    <div class="max-w-2xl mx-auto space-y-4">
+        <a href="#/model" 
+           class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-lg shadow-md">
+            🤖 Configure Model Settings
+        </a>
+        
+        <a href="#/gateway" 
+           class="inline-flex items-center px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium text-lg shadow-md">
+            🌐 Configure Gateway Settings
+        </a>
+    </div>
+    
+    <div class="mt-12 p-4 bg-blue-50 border border-blue-200 rounded-lg max-w-xl mx-auto">
+        <h3 class="font-semibold text-gray-900 mb-2">📖 Quick Start</h3>
+        <ol class="text-sm text-gray-700 space-y-1 list-decimal list-inside">
+            <li>Navigate to Model Settings or Gateway Settings above</li>
+            <li>Edit your configuration values</li>
+            <li>Click "Save Changes" to apply updates</li>
+            <li>Your changes are backed up automatically before saving</li>
+        </ol>
+    </div>
+    
+    <footer class="mt-12 text-gray-500 text-sm">
+        <p>Built with ❤️ using HTMX and Flask • Test-Driven Development</p>
+    </footer>
+</div>
+
+{% endblock %}

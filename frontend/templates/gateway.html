@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Gateway Settings Card -->
+    <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">🌐 Gateway Settings</h2>
+        
+        <form hx-post="/api/gateway" 
+              hx-target="#gateway-form-response" 
+              hx-swap="innerHTML"
+              id="gateway-settings-form">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Host -->
+                <div>
+                    <label for="host" class="block text-sm font-medium text-gray-700 mb-2">Host</label>
+                    <input type="text" id="host" name="host" 
+                           placeholder="127.0.0.1"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Port -->
+                <div>
+                    <label for="port" class="block text-sm font-medium text-gray-700 mb-2">Port</label>
+                    <input type="number" id="port" name="port" 
+                           placeholder="8000"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Timeout -->
+                <div>
+                    <label for="timeout" class="block text-sm font-medium text-gray-700 mb-2">Timeout (seconds)</label>
+                    <input type="number" id="timeout" name="timeout" step="1" min="1" max="300"
+                           placeholder="60"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Retry Attempts -->
+                <div>
+                    <label for="retry_attempts" class="block text-sm font-medium text-gray-700 mb-2">Retry Attempts</label>
+                    <input type="number" id="retry_attempts" name="retry_attempts" 
+                           placeholder="3"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center space-x-4">
+                <button type="submit" 
+                        class="px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:ring-2 focus:ring-green-500">
+                    💾 Save Changes
+                </button>
+                <a href="#/model" 
+                   class="text-blue-600 hover:text-blue-800 font-medium">
+                    ← Back to Model Settings
+                </a>
+            </div>
+        </form>
+
+        <!-- Response Area -->
+        <div id="gateway-form-response" class="mt-4"></div>
+    </div>
+
+    <!-- Current Configuration Preview -->
+    <div class="bg-gray-50 rounded-lg shadow-sm p-6 border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">📋 Current Configuration</h3>
+        <pre id="gateway-preview" class="bg-white p-4 rounded-md overflow-auto max-h-64 text-sm"></pre>
+    </div>
+</div>
+
+{% endblock %}

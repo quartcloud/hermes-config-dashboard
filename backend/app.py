@@ -11,18 +11,23 @@ def create_app(testing=False):
     Returns:
         Configured Flask application instance
     """
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder="../frontend/templates")
     
     # Configure for testing if enabled
     if testing:
         app.config["TESTING"] = True
         app.config["DEBUG"] = False
     
-        # Register blueprints/routes
-        from routes import api_bp
-        
-        app.register_blueprint(api_bp, url_prefix="/api")
+    # Register blueprints/routes
+    from routes import api_bp
     
+    app.register_blueprint(api_bp, url_prefix="/api")
+    
+    # Register dashboard blueprint (HTMX frontend)
+    from routes_dashboard import dashboard_bp
+    
+    app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
+
     return app
 
 

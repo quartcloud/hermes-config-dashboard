@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Configuration Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <!-- Tailwind CSS (CDN for simplicity) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">🔧 Hermes Config</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#/model" hx-get="/dashboard/model" hx-trigger="load" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Model Settings</a>
+                    <a href="#/gateway" hx-get="/dashboard/gateway" hx-trigger="load" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Gateway Settings</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="content" class="space-y-8">
+            <!-- Content will be loaded here via HTMX -->
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
